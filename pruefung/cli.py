@@ -8,6 +8,7 @@ import random
 import shutil
 import statistics
 from collections import Counter, defaultdict
+from importlib.metadata import metadata
 from pathlib import Path
 from typing import Any
 
@@ -299,7 +300,7 @@ def next_action(root: Path) -> tuple[str, dict[str, Any]]:
 def agent_next(ctx: click.Context, human: bool) -> None:
     """Inspect project state and return the next safe action."""
     ctx.find_root().obj.human |= human
-    ctx.meta["command"] = "agent next"
+    ctx.meta["command"] = "next" if ctx.parent is ctx.find_root() else "agent next"
     try:
         root = find_root()
     except PruefungError:
@@ -345,6 +346,19 @@ def init_cmd(ctx: click.Context, course: str, human: bool) -> None:
     )
     write_json(directory / "materials/manifest.json", {"sources": {}})
     emit(ctx, {"root": str(Path.cwd()), "course": course})
+
+
+cli.add_command(agent_next, name="next")
+
+
+@cli.command("guide")
+@human_option
+@click.pass_context
+def guide(ctx: click.Context, human: bool) -> None:
+    """Read the package workflow."""
+    ctx.find_root().obj.human |= human
+    ctx.meta["command"] = "guide"
+    emit(ctx, {"markdown": metadata("pruefung")["Description"]})
 
 
 @cli.group("source")
