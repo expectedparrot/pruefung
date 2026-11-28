@@ -8,6 +8,8 @@
 
 [Read the illustrated tutorial](https://expectedparrot.github.io/pruefung/) · [View the specification](pruefung-spec.md)
 
+Planning a study with Pruefung? Read the [workflow guide](AGENTS.md) before drafting the plan. It is available before installation.
+
 ```bash
 uv tool install git+https://github.com/expectedparrot/pruefung.git
 pruefung agent next
